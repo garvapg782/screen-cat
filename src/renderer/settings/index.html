@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Screen Cat</title>
+    <link rel="stylesheet" href="./settings.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <img id="hero-cat" class="hero-cat" alt="" />
+      <div>
+        <h1>Screen Cat</h1>
+        <p id="hero-status" class="hero-status">Getting my bearings...</p>
+      </div>
+      <button id="toggle-watching" class="primary" disabled>Watch my screen</button>
+    </header>
+
+    <main>
+      <section class="card" id="key-card">
+        <h2>Gemini API key</h2>
+        <p class="help">
+          The cat needs a free Google AI Studio key to look at your screen. No credit card is
+          required.
+        </p>
+        <ol class="steps">
+          <li>
+            Open
+            <a href="#" id="studio-link" class="link">aistudio.google.com/apikey</a>
+            and sign in with a Google account.
+          </li>
+          <li>Click <b>Create API key</b> and pick or create a project.</li>
+          <li>Copy the key and paste it below.</li>
+        </ol>
+        <div class="field-row">
+          <input
+            id="api-key"
+            type="password"
+            placeholder="AIza..."
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <button id="save-key" class="primary">Save</button>
+          <button id="clear-key" class="quiet">Remove</button>
+        </div>
+        <p id="key-message" class="message"></p>
+      </section>
+
+      <section class="card">
+        <h2>Today's budget</h2>
+        <p class="help">
+          The free tier allows a limited number of requests per day and per minute. The cat only
+          spends one when your screen has actually changed.
+        </p>
+        <div class="meter">
+          <div id="meter-fill" class="meter-fill"></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>Checks used</span><b id="stat-used">0 / 0</b></div>
+          <div class="stat"><span>Things mentioned</span><b id="stat-findings">0</b></div>
+          <div class="stat"><span>Last check</span><b id="stat-last">never</b></div>
+          <div class="stat"><span>Right now</span><b id="stat-blocked">idle</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>How closely it watches</h2>
+
+        <label class="field">
+          <span class="label">Model</span>
+          <select id="model"></select>
+          <span class="hint">
+            Flash and Flash-Lite models are the ones with a usable free tier.
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="label">
+            Seconds between checks <b id="interval-value" class="value"></b>
+          </span>
+          <input id="interval" type="range" min="10" max="300" step="5" />
+          <span class="hint" id="interval-hint"></span>
+        </label>
+
+        <label class="field">
+          <span class="label">
+            Daily check limit <b id="cap-value" class="value"></b>
+          </span>
+          <input id="cap" type="range" min="50" max="1500" step="50" />
+          <span class="hint">
+            Stops the cat before it exhausts the free quota. 1,200 leaves some headroom.
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="label">
+            Only speak up when at least <b id="confidence-value" class="value"></b> sure
+          </span>
+          <input id="confidence" type="range" min="30" max="99" step="1" />
+          <span class="hint">
+            Higher means a quieter cat that is more often right. 70% is a good starting point.
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="label">
+            Screen change needed to trigger a check <b id="change-value" class="value"></b>
+          </span>
+          <input id="change" type="range" min="1" max="30" step="1" />
+          <span class="hint">
+            Lower reacts to small edits. Higher waits for bigger changes, like switching files.
+          </span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>What to expect</h2>
+        <ul class="notes">
+          <li>
+            <b>Screenshots leave your machine.</b> Each check uploads one image of your whole
+            primary display to Google. Google's terms allow free-tier data to be used to improve
+            their models, so pause the cat before anything sensitive is on screen.
+          </li>
+          <li>
+            <b>Nothing is written to disk.</b> Screenshots live in memory for the length of one
+            request. Your API key is encrypted at rest with the OS keyring.
+          </li>
+          <li>
+            <b>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd></b> at any time to pause or
+            resume. The cat curls up and goes to sleep when paused.
+          </li>
+          <li>
+            <b>Click the cat</b> for controls, or drag it anywhere on screen. It stays out of
+            screenshots, so it never reviews itself.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="./settings.ts"></script>
+  </body>
+</html>

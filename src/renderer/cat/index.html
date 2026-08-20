@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <title>Screen Cat</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+        cursor: default;
+        font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="./cat.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <div id="bubble" class="bubble" data-open="false" aria-live="polite"></div>
+      <img id="cat" class="cat" data-state="sleeping" alt="Screen Cat" draggable="false" />
+    </div>
+    <script type="module" src="./cat.ts"></script>
+  </body>
+</html>

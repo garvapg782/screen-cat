@@ -1,0 +1,41 @@
+{
+  "name": "screen-cat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A floating pixel-art cat that watches your screen and offers a correction when it spots a bug in your code.",
+  "main": "dist/main/main.js",
+  "author": "garva",
+  "license": "MIT",
+  "scripts": {
+    "sprites": "node tools/processSprites.mjs",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:preload": "vite build --config vite.preload.config.mts",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer",
+    "smoke": "npm run build && node tools/smokeGemini.cjs && electron tools/smokeLogic.cjs && electron tools/smokeSupervisor.cjs && electron tools/smokeRenderer.cjs",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron . --dev",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.preload.json && tsc -p tsconfig.renderer.json",
+    "package": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.garva.screencat",
+    "productName": "Screen Cat",
+    "files": [
+      "dist/**/*",
+      "assets/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "electron": "^43.4.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
+  }
+}

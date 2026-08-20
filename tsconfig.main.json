@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "types": ["node"],
+    "lib": ["ES2022", "DOM"]
+  },
+  // src/preload.ts is deliberately absent: it is bundled by
+  // vite.preload.config.mts and typechecked by tsconfig.preload.json.
+  "include": ["src/main/**/*.ts", "src/shared/**/*.ts"]
+}
